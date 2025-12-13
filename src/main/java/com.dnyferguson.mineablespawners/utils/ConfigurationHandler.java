@@ -131,10 +131,11 @@ public class ConfigurationHandler {
 
         ConfigurationSection section = config.getConfigurationSection("explode");
 
-        bools.put("drop", section.getBoolean("drop"));
+        // اضافه کردن کلید enable
+        bools.put("enable", section.getBoolean("enable", false)); // پیش‌فرض true
 
-        dbls.put("chance", section.getDouble("chance"));
-
+        bools.put("drop", section.getBoolean("drop", false));
+        dbls.put("chance", section.getDouble("chance", 0.0));
         lsts.put("blacklisted-worlds", section.getStringList("blacklisted-worlds"));
 
         messages.put("explode", msgs);

@@ -15,6 +15,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class SpawnerExplodeListener implements Listener {
     private final MineableSpawners plugin;
@@ -25,6 +26,10 @@ public class SpawnerExplodeListener implements Listener {
 
     @EventHandler (ignoreCancelled = true, priority = EventPriority.MONITOR)
     public void onSpawnerExplode(EntityExplodeEvent e) {
+        if (!plugin.getConfigurationHandler().getBoolean("explode", "enable")) {
+            e.blockList().removeIf(block -> block.getType() == XMaterial.SPAWNER.get());
+            return;
+        }
         if (!plugin.getConfigurationHandler().getBoolean("explode", "drop")) {
             return;
         }
@@ -34,7 +39,7 @@ public class SpawnerExplodeListener implements Listener {
         }
 
         for (Block block : e.blockList()) {
-            if (!block.getType().equals(XMaterial.SPAWNER.parseMaterial())) {
+            if (!block.getType().equals(XMaterial.SPAWNER.get())) {
                 continue;
             }
 
@@ -49,9 +54,9 @@ public class SpawnerExplodeListener implements Listener {
 
             CreatureSpawner spawner = (CreatureSpawner) block.getState();
 
-            ItemStack item = new ItemStack(XMaterial.SPAWNER.parseMaterial());
+            ItemStack item = new ItemStack(XMaterial.SPAWNER.get());
             ItemMeta meta = item.getItemMeta();
-            String mobFormatted = Chat.uppercaseStartingLetters(spawner.getSpawnedType().toString());
+            String mobFormatted = Chat.uppercaseStartingLetters(Objects.requireNonNull(spawner.getSpawnedType()).name());
 
             if (meta != null) {
                 meta.setDisplayName(plugin.getConfigurationHandler().getMessage("global", "name").replace("%mob%", mobFormatted));
@@ -64,6 +69,7 @@ public class SpawnerExplodeListener implements Listener {
                 }
                 item.setItemMeta(meta);
             }
+
 
             NBTItem nbti = new NBTItem(item);
             nbti.setString("ms_mob", spawner.getSpawnedType().name());

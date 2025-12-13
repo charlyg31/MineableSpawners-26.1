@@ -98,7 +98,7 @@ eggs:
   # Whether or not to require the permission "mineablespawners.eggchange" to change a spawner type with a spawn egg.
   require-permission: true
   # Whether or not to require the permission "mineablespawners.eggchange.<type>" to change a spawner type with a spawn egg.
-  require-individual-permission: true
+  require-individual-permission: false
   # Configure worlds in which players cant change spawners with eggs
   blacklisted-worlds:
     - 'worldname'
@@ -114,9 +114,11 @@ eggs:
 # Exploding spawners
 #
 explode:
-  drop: true
+  enable: false
+  # false = protect from exploding
+  drop: false
   # The chance it will drop in percentage from 0-100
-  chance: 100
+  chance: 0
   # Configure worlds spawners will not drop when exploded
   blacklisted-worlds:
     - 'worldname'
@@ -143,8 +145,25 @@ mining:
   # Which tools should be used to mine spawners
   tools:
     - 'DIAMOND_PICKAXE'
+    - 'NETHERITE_PICKAXE'
+
+  warn-tools:
+    enable: true #Enable Warn Message
+    slow_dig: true # Slow Dig Effect
+    title:
+      - "&6⚒ Better Pickaxe Required"
+      - "&cUse Diamond or Netherite!"
+    message: "&cYou need a &6Stronger Pickaxe &cto mine this spawner!"
+
   # Whether or not to require silk touch to mine a spawner.
   require-silktouch: true
+  warn-silktouch:
+    enable: true #Enable Warn Message
+    slow_dig: true # Slow Dig Effect
+    title:
+      - "&b✦ Silk Touch Required"
+      - "&cUse a Silk Touch Pickaxe!"
+    message: "&cYou need &6Silk Touch &cto mine this spawner!"
   # Should a different of silk touch be required? "required-level" has no effect if "require-silktouch-level" is false.
   require-silktouch-level: false
   required-level: 2
@@ -214,3 +233,6 @@ placing:
     not-enough-money: '&cYou do not have enough to do this. You are missing: $%missing%'
     # Available placeholders: %type% => type of spawner, %balance% => players balance, %cost% => cost to place spawner.
     transaction-success: '&eYou have mined a %type% spawner for $%cost%!'
+
+  metrics: false
+config-version: '${project.version}'
