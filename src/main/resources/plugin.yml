@@ -1,7 +1,7 @@
-name: MineableSpawners
-version: 3.1.6
+name: '${project.artifactId}'
+version: '${project.version}'
 main: com.dnyferguson.mineablespawners.MineableSpawners
-authors: [fergydanny]
+authors: [fergydanny,Eghbal]
 description: A simplistic silk spawner plugin
 website: https://www.spigotmc.org/members/fergydanny.25236/
 softdepend: [Vault]
