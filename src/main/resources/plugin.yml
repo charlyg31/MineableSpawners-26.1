@@ -5,7 +5,7 @@ authors: [fergydanny,Eghbal]
 description: A simplistic silk spawner plugin
 website: https://www.spigotmc.org/members/fergydanny.25236/
 softdepend: [Vault]
-api-version: 1.13
+api-version: 1.21
 commands:
   mineablespawners:
     aliases: [ms, mineablespawner]
